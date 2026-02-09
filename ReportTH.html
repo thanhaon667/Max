@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Phân Tích Lead - Smart Minds</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .report-header {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .company-logo { font-size: 42px; font-weight: bold; margin-bottom: 10px; letter-spacing: 2px; }
+        .report-title { font-size: 32px; margin-bottom: 15px; font-weight: 600; }
+        .report-subtitle { font-size: 20px; opacity: 0.9; margin-bottom: 10px; }
+        .report-meta { display: flex; justify-content: center; gap: 30px; margin-top: 20px; font-size: 14px; }
+        
+        /* Sections */
+        .section { padding: 40px; border-bottom: 1px solid #eaeaea; }
+        .section-title { color: #1a3a8f; font-size: 28px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #4a90e2; font-weight: 600; }
+        .subsection { margin-bottom: 30px; }
+        .subsection-title { color: #2c5aa0; font-size: 22px; margin-bottom: 15px; font-weight: 600; }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-table th {
+            background-color: #1a3a8f;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 14px;
+        }
+        
+        .data-table tr:nth-child(even) { background-color: #f8fafd; }
+        .data-table tr:hover { background-color: #edf3fc; }
+        
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number { font-size: 42px; font-weight: bold; color: #1a3a8f; margin-bottom: 10px; }
+        .stat-label { font-size: 16px; color: #666; }
+        
+        /* Visuals */
+        .visual-container {
+            background: #f8fafd;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #4a90e2;
+        }
+        
+        .flow-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .flow-step {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #4a90e2;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(to right, #edf3fc, #f0f7ff);
+            border-left: 5px solid #1a3a8f;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .analysis-card {
+            background: white;
+            border: 1px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .analysis-card h4 {
+            color: #1a3a8f;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        /* Conclusion */
+        .conclusion-section {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .conclusion-title { font-size: 28px; margin-bottom: 25px; text-align: center; }
+        
+        .action-items {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .action-items li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .action-items li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a90e2;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section { padding: 25px; }
+            .report-title { font-size: 26px; }
+            .section-title { font-size: 24px; }
+            .flow-chart { flex-direction: column; }
+            .flow-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+                transform: translateX(50%);
+            }
+            .stats-container { grid-template-columns: 1fr; }
+            .data-table { font-size: 12px; }
+            .data-table th, .data-table td { padding: 8px; }
+        }
+        
+        /* Quote styles */
+        .quote-box {
+            background: #fff8e6;
+            border-left: 5px solid #ffb347;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .problem-tag {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .solution-tag {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .email-example {
+            background: #f0f7ff;
+            border: 1px solid #cce0ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <!-- Header -->
+        <header class="report-header">
+            <div class="company-logo">SMART MINDS</div>
+            <h1 class="report-title">BÁO CÁO PHÂN TÍCH HIỆU QUẢ TIẾP CẬN LEAD</h1>
+            <p class="report-subtitle">Delivery Management Platform - Phân tích dựa trên dữ liệu thực tế</p>
+            <div class="report-meta">
+                <span>Ngày báo cáo: 15/11/2023</span>
+            </div>
+        </header>
+
+        <!-- Phần 1: Tổng quan dữ liệu -->
+        <section class="section">
+            <h2 class="section-title">PHÂN TÍCH TỔNG QUAN DỮ LIỆU LEAD</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. DỮ LIỆU LEAD THỰC TẾ (15 Lead tiêu biểu)</h3>
+                
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tên</th>
+                                <th>Chức vụ</th>
+                                <th>Công ty</th>
+                                <th>Quy mô đơn</th>
+                                <th>Có đội giao hàng</th>
+                                <th>Trạng thái</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sombat Saelee</strong></td>
+                                <td>Manager</td>
+                                <td>TCE</td>
+                                <td>5,000-10,000 đơn/tháng</td>
+                                <td>✅ Có (20+ tài xế)</td>
+                                <td><span class="problem-tag">Không nghe máy</span></td>
+                                <td>Hẹn 14:00, sau đó đi học</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thiraphat Kaeokhiao</strong></td>
+                                <td>CEO & Founder</td>
+                                <td>Mkrice</td>
+                                <td>1,000-5,000 đơn/tháng</td>
+                                <td>❌ Không (5-10 tài xế thuê)</td>
+                                <td><span class="problem-tag">Yêu cầu email</span></td>
+                                <td>"Send details via email"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Piya Chan</strong></td>
+                                <td>Owner</td>
+                                <td>Pfar</td>
+                                <td>1,000-5,000 đơn/tháng</td>
+                                <td>✅ Có (20+ tài xế)</td>
+                                <td><span class="problem-tag">Yêu cầu LINE</span></td>
+                                <td>Không đọc tin LINE</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nuttawut Rohitasathira</strong></td>
+                                <td>Operation Manager</td>
+                                <td>Intermedical</td>
+                                <td>&lt;1,000 đơn/tháng</td>
+                                <td>✅ Có (&lt;5 tài xế)</td>
+                                <td><span class="problem-tag">Không nghe máy</span></td>
+                                <td>Hẹn tối/gọi lại</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wilaiwan Thongwinisin</strong></td>
+                                <td>Director of Logistic</td>
+                                <td>Synnex Thailand</td>
+                                <td>5,000-10,000 đơn/tháng</td>
+                                <td>❌ Không (&lt;5 tài xế)</td>
+                                <td><span class="problem-tag">Không nghe máy</span></td>
+                                <td>Đang họp/lái xe</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pratompong Wirabut</strong></td>
+                                <td>Marketing Manager</td>
+                                <td>Central kitchen</td>
+                                <td>5,000-10,000 đơn/tháng</td>
+                                <td>✅ Có (5-10 tài xế)</td>
+                                <td><span class="problem-tag">Không nghe máy</span></td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sriharaj Gold</strong></td>
+                                <td>WBD</td>
+                                <td>WasteBuy Delivery</td>
+                                <td>>10,000 đơn/tháng</td>
+                                <td>✅ Có</td>
+                                <td><span class="problem-tag">Hẹn gọi lại</span></td>
+                                <td>LINE: wastebuy8855</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">73%</div>
+                        <div class="stat-label">Lead có đội giao hàng nội bộ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">67%</div>
+                        <div class="stat-label">Quy mô 1,000-10,000+ đơn/tháng</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">47%</div>
+                        <div class="stat-label">Cấp Manager trở lên</div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>NHẬN ĐỊNH TỪ DỮ LIỆU:</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Lead chất lượng cao:</strong> Doanh nghiệp thực, có quy mô, có đội ngũ vận hành</li>
+                        <li><strong>Pattern rõ ràng:</strong> Không từ chối thẳng, chỉ trì hoãn và im lặng</li>
+                        <li><strong>Đa số yêu cầu email/LINE:</strong> Nhưng sau đó không đọc/phản hồi</li>
+                        <li><strong>Đặc điểm chung:</strong> Bận họp, học, lái xe, không nghe số lạ</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. PATTERN HÀNH VI KHÔNG PHẢN HỒI</h3>
+                
+                <div class="visual-container">
+                    <h4>HÀNH TRÌNH LEAD HIỆN TẠI - ĐIỂM NGHẼN:</h4>
+                    <div class="flow-chart">
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">1</div>
+                            <div><strong>Cold Call</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">70% không nghe máy</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">2</div>
+                            <div><strong>Email Follow-up</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">65% không mở email</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">3</div>
+                            <div><strong>LINE/Message</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">Không đọc/không reply</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">4</div>
+                            <div><strong>Im Lặng</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">Lead mất tích</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quote-box">
+                    <p>"Lead không nói 'không cần', không từ chối thẳng. Họ chỉ im lặng hoặc hẹn lại. Điều này cho thấy vấn đề không phải là KHÔNG CÓ NHU CẦU, mà là CHƯA ĐỦ LÝ DO ĐỂ ƯU TIÊN PHẢN HỒI."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 2: Phân tích nguyên nhân -->
+        <section class="section">
+            <h2 class="section-title">II. PHÂN TÍCH NGUYÊN NHÂN GỐC RỄ</h2>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h4>📧 VẤN ĐỀ VỚI EMAIL TEMPLATE HIỆN TẠI</h4>
+                    <p><strong>Email gửi cho Piya Chan (Owner):</strong></p>
+                    <div class="email-example">
+Chào bạn Piya Chan,
+
+Tôi là Max từ Smart Minds - cung cấp giải pháp quản lý team vận chuyển.
+
+Tôi thấy bạn quan tâm đến giải pháp quản lý giao hàng qua Facebook.
+
+Smart Minds có nền tảng Dash - quản lý giao hàng đa điểm với các tính năng:
+• Tự động nhóm đơn hàng
+• Tự động lên lộ trình và phân phối đơn
+• Kiểm soát và phối hợp từ trung tâm
+• Theo dõi real-time
+
+Tôi đã gửi email giới thiệu. Nếu có thắc mắc, tôi sẵn sàng hỗ trợ.
+
+Vui lòng chia sẻ LINE ID để tôi hỗ trợ nhanh hơn.
+
+Cảm ơn bạn.
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <span class="problem-tag">Logic nhà cung cấp</span>
+                        <span class="problem-tag">Tập trung tính năng</span>
+                        <span class="problem-tag">Không tạo trust</span>
+                        <span class="problem-tag">Không cá nhân hóa</span>
+                    </div>
+                </div>
+                
+                <div class="analysis-card">
+                    <h4>📞 VẤN ĐỀ VỚI CALL SCRIPT HIỆN TẠI</h4>
+                    <p><strong>Call script cho Sombat (Manager - 5,000-10,000 đơn/tháng):</strong></p>
+                    <div style="background: #f0f7ff; padding: 15px; border-radius: 8px; margin-top: 10px; font-size: 14px;">
+                        <p><strong>Bước 2:</strong> "Tôi thấy TCE có hơn 20 tài xế, 5,000-10,000 đơn/tháng. Bạn đang quản lý bằng Excel, LINE hay hệ thống nào?"</p>
+                        <p><strong>Bước 3:</strong> "Với số lượng đó, khách hàng thường gặp vấn đề: phân vùng không hiệu quả, không thấy vị trí tài xế real-time, không đo lường hiệu suất..."</p>
+                        <p><strong>Vấn đề:</strong> Giả định lead sẵn sàng nghe tư vấn, trong khi 70% không nghe máy.</p>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <span class="problem-tag">Giả định sai</span>
+                        <span class="problem-tag">Quá dài (5-10 phút)</span>
+                        <span class="problem-tag">Pain point vận hành</span>
+                        <span class="problem-tag">Không phù hợp C-level</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">C. KHOẢNG CÁCH NIỀM TIN (TRUST GAP)</h3>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="display: inline-block; width: 100%; max-width: 800px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background: #ffebee; padding: 25px; border-radius: 10px; height: 280px;">
+                                    <h4 style="color: #c62828; margin-bottom: 15px;">CÁCH LEAD NHÌN NHẬN HIỆN TẠI</h4>
+                                    <p style="font-size: 18px; font-weight: 600; color: #333;">"Một vendor phần mềm khác"</p>
+                                    <ul style="margin-top: 15px; text-align: left; padding-left: 20px;">
+                                        <li>Sales call từ số lạ</li>
+                                        <li>Email giới thiệu tính năng</li>
+                                        <li>Không biết uy tín</li>
+                                        <li>Không ưu tiên</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div style="font-size: 32px; color: #4a90e2; font-weight: bold; padding: 0 20px;">VS</div>
+                            
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 10px; height: 280px;">
+                                    <h4 style="color: #2e7d32; margin-bottom: 15px;">CÁCH LEAD CẦN THẤY</h4>
+                                    <p style="font-size: 18px; font-weight: 600; color: #333;">"Đối tác công nghệ hiểu vận hành & scale"</p>
+                                    <ul style="margin-top: 15px; text-align: left; padding-left: 20px;">
+                                        <li>Hiểu ngành của họ</li>
+                                        <li>Đã làm cho doanh nghiệp tương tự</li>
+                                        <li>Giải quyết vấn đề chiến lược</li>
+                                        <li>Đáng thời gian</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>INSIGHT QUAN TRỌNG:</h4>
+                    <p>Với CEO/Founder/Director (47% lead): Họ không có thời gian nghe "sales pitch" về tính năng. Họ cần biết:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Smart Minds đã triển khai cho ai?</strong> (Case study cùng ngành)</li>
+                        <li><strong>Giúp được gì ở cấp độ chiến lược?</strong> (Scale, rủi ro, cost)</li>
+                        <li><strong>Có hiểu business của họ không?</strong> (Ngữ cảnh cụ thể)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 3: Đề xuất giải pháp -->
+        <section class="section">
+            <h2 class="section-title">III. ĐỀ XUẤT GIẢI PHÁP CHIẾN LƯỢC</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. HÀNH TRÌNH TIẾP CẬN MỚI - 3 BƯỚC</h3>
+                
+                <div class="flow-chart">
+                    <div class="flow-step">
+                        <div style="background: #4a90e2; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">1</div>
+                        <div><strong>TRUST TOUCH</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">Email mới + Content giá trị</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">30 giây đọc</span>
+                            <span class="solution-tag">Tạo credibility</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div style="background: #2c5aa0; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">2</div>
+                        <div><strong>CONTEXT CALL</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">3-5 phút - Không demo</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">Xác nhận nhu cầu</span>
+                            <span class="solution-tag">Không bán hàng</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div style="background: #1a3a8f; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">3</div>
+                        <div><strong>STRATEGY SESSION</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">Khi đã có trust</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">Demo/Chiến lược</span>
+                            <span class="solution-tag">Solution deep dive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. EMAIL TEMPLATE MỚI - PHÂN THEO CẤP ĐỘ</h3>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>📧 CHO CEO/FOUNDER (Thiraphat - Mkrice)</h4>
+                        <div class="email-example">
+Chủ đề: [Mkrice] - Giải pháp quản lý đội giao hàng khi scale lên 5,000 đơn/tháng
+
+Chào anh Thiraphat,
+
+Tôi là [Tên] từ Smart Minds - nền tảng quản lý giao hàng cho doanh nghiệp có đội giao hàng nội bộ.
+
+Tôi thấy Mkrice đang quản lý 5-10 tài xế cho 1,000-5,000 đơn/tháng.
+
+Khi scale lên 5,000+ đơn, nhiều CEO trong ngành F&B chia sẻ với chúng tôi về thách thức:
+• Kiểm soát chi phí vận chuyển khi mở rộng
+• Quản lý rủi ro mất hàng, trễ hàng
+• Thiếu dữ liệu để ra quyết định mở rộng
+
+Smart Minds đang hỗ trợ các doanh nghiệp như [Tên 1-2 khách hàng F&B] giải quyết các vấn đề này.
+
+Nếu đây là mối quan tâm của anh, tôi có thể gửi case study ngắn về một doanh nghiệp F&B tương tự?
+
+Dù thế nào, chúc Mkrice phát triển tốt.
+
+[Tên]
+Smart Minds
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>📧 CHO MANAGER/DIRECTOR (Wilaiwan - Synnex)</h4>
+                        <div class="email-example">
+Chủ đề: Quản lý 5,000-10,000 đơn/tháng tại Synnex Thailand
+
+Chào chị Wilaiwan,
+
+Tôi là [Tên] từ Smart Minds - Delivery Management Platform.
+
+Tôi thấy Synnex đang quản lý logistics cho 5,000-10,000 đơn/tháng.
+
+Với quy mô này, các Director Logistics thường quan tâm:
+• Tối ưu hiệu suất đội xe thuê ngoài
+• Giảm thời gian xử lý đơn từ 2h → 30 phút
+• Có báo cáo real-time để đàm phán với partners
+
+Chúng tôi vừa hỗ trợ một công ty distribution tương tự giảm 25% chi phí logistics.
+
+Nếu chị quan tâm, tôi có thể chia sẻ case study 2 trang?
+
+Chúc chị một ngày làm việc hiệu quả.
+
+[Tên]
+Smart Minds
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">C. CALL SCRIPT MỚI - 3 PHÚT CONTEXT CALL</h3>
+                
+                <div class="visual-container">
+                    <h4>KỊCH BẢN CALL CHO CEO/OWNER (3 PHÚT):</h4>
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>Mục tiêu:</strong> Xác nhận có phải là vấn đề họ quan tâm - KHÔNG BÁN HÀNG</p>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px;">
+                            <p><strong>[0-30s] Giới thiệu ngắn:</strong><br>
+                            "Chào anh, tôi là [Tên] từ Smart Minds - nền tảng quản lý giao hàng cho doanh nghiệp có đội nội bộ như [Công ty]. Anh có 1 phút không ạ?"</p>
+                            
+                            <p><strong>[30s-2m] Context cụ thể:</strong><br>
+                            "Tôi liên hệ vì chúng tôi vừa hỗ trợ [Công ty cùng ngành] giải quyết [Vấn đề cụ thể: kiểm soát chi phí khi scale, giảm thất thoát...]. Tôi thấy [Công ty lead] đang ở quy mô [X] đơn/tháng."</p>
+                            
+                            <p><strong>[2m-3m] Câu hỏi mở:</strong><br>
+                            "Khi số đơn tăng, anh có gặp thách thức nào về [Vấn đề chiến lược] không?"</p>
+                            
+                            <p><strong>[3m] Kết thúc nhẹ:</strong><br>
+                            "Nếu đây là vấn đề đáng quan tâm, chúng ta có thể hẹn 15 phút với chuyên gia solution của bên mình?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phần 4: Kế hoạch triển khai -->
+        <section class="section">
+            <h2 class="section-title">IV. KẾ HOẠCH TRIỂN KHAI & KỲ VỌNG</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. LỘ TRÌNH TRIỂN KHAI</h3>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>📅 TUẦN 1: CHUẨN BỊ</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Xây dựng 3-5 case study theo ngành (F&B, Logistics, Retail)</li>
+                            <li>Thu thập testimonial từ khách hàng hiện tại</li>
+                            <li>Training team sales: phân biệt tiếp cận theo chức danh</li>
+                            <li>Chuẩn bị email template mới</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>🧪 TUẦN 2-3: THỬ NGHIỆM A/B TEST</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Nhóm A:</strong> Tiếp cận theo process cũ (20 lead)</li>
+                            <li><strong>Nhóm B:</strong> Tiếp cận theo process mới (20 lead)</li>
+                            <li>Theo dõi chỉ số: mở email, nghe máy, hẹn meeting</li>
+                            <li>Thu thập feedback và điều chỉnh</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>🚀 TUẦN 4+: MỞ RỘNG</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Phân tích kết quả A/B test</li>
+                            <li>Tối ưu hóa template & script</li>
+                            <li>Mở rộng áp dụng toàn team sales</li>
+                            <li>Đào tạo nâng cao</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. CHỈ SỐ KỲ VỌNG CẢI THIỆN</h3>
+                
+                <div class="stats-container">
+                    <div class="stat-card" style="background: #e8f5e9;">
+                        <div class="stat-number" style="color: #2e7d32;">60%+</div>
+                        <div class="stat-label">Tỉ lệ mở email<br>(Hiện tại: 35%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #e3f2fd;">
+                        <div class="stat-number" style="color: #1565c0;">50%+</div>
+                        <div class="stat-label">Tỉ lệ nghe máy<br>(Hiện tại: 30%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #fff8e1;">
+                        <div class="stat-number" style="color: #f57c00;">15%+</div>
+                        <div class="stat-label">Tỉ lệ chuyển meeting<br>(Hiện tại: 5%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #f3e5f5;">
+                        <div class="stat-number" style="color: #7b1fa2;">3-5 ngày</div>
+                        <div class="stat-label">Thời gian lead → meeting<br>(Hiện tại: 7-10 ngày)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kết luận -->
+        <section class="conclusion-section">
+            <h2 class="conclusion-title">KẾT LUẬN</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 8px; margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 15px; text-align: center;">TÓM TẮT PHÁT HIỆN CHÍNH</h3>
+                    
+                    <div class="action-items">
+                        <li><strong>Lead có chất lượng</strong> nhưng process tiếp cận chưa phù hợp với profile C-level</li>
+                        <li><strong>Email & Call đang bị dùng sai vai trò:</strong> Email cần tạo trust trước, không phải liệt kê tính năng</li>
+                        <li><strong>Smart Minds cần xuất hiện với vị thế cao hơn</strong> trong mắt lead từ first touch</li>
+                        <li><strong>Phải phân biệt tiếp cận theo chức danh:</strong> CEO cần thông điệp chiến lược, Ops cần giải pháp vận hành</li>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 25px; background: rgba(255, 255, 255, 0.15); border-radius: 8px;">
+                    <p style="font-size: 20px; font-style: italic; font-weight: 600; margin-bottom: 20px;">
+                        "Smart Minds chưa xuất hiện trước họ với đúng vai trò mà họ kỳ vọng."
+                    </p>
+                    
+                    <p style="font-size: 18px; margin-top: 20px;">
+                        Khi chúng ta điều chỉnh: <strong>Email làm đúng vai trò tạo trust</strong>, 
+                        <strong>Call được đặt đúng thời điểm</strong>, và <strong>Thông điệp đúng cấp độ quyết định</strong> 
+                        → <strong style="color: #4a90e2;">CEO sẽ chủ động dành thời gian.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 25px; color: #666; font-size: 14px; border-top: 1px solid #eaeaea;">
+            Phân tích dựa trên dữ liệu thực tế lead.</p>
+        </footer>
+    </div>
+</body>
+</html>

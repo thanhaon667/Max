@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Analysis Report - Smart Minds</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .report-header {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .company-logo { font-size: 42px; font-weight: bold; margin-bottom: 10px; letter-spacing: 2px; }
+        .report-title { font-size: 32px; margin-bottom: 15px; font-weight: 600; }
+        .report-subtitle { font-size: 20px; opacity: 0.9; margin-bottom: 10px; }
+        .report-meta { display: flex; justify-content: center; gap: 30px; margin-top: 20px; font-size: 14px; }
+        
+        /* Sections */
+        .section { padding: 40px; border-bottom: 1px solid #eaeaea; }
+        .section-title { color: #1a3a8f; font-size: 28px; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 3px solid #4a90e2; font-weight: 600; }
+        .subsection { margin-bottom: 30px; }
+        .subsection-title { color: #2c5aa0; font-size: 22px; margin-bottom: 15px; font-weight: 600; }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-table th {
+            background-color: #1a3a8f;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eaeaea;
+            font-size: 14px;
+        }
+        
+        .data-table tr:nth-child(even) { background-color: #f8fafd; }
+        .data-table tr:hover { background-color: #edf3fc; }
+        
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number { font-size: 42px; font-weight: bold; color: #1a3a8f; margin-bottom: 10px; }
+        .stat-label { font-size: 16px; color: #666; }
+        
+        /* Visuals */
+        .visual-container {
+            background: #f8fafd;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #4a90e2;
+        }
+        
+        .flow-chart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .flow-step {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .flow-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #4a90e2;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(to right, #edf3fc, #f0f7ff);
+            border-left: 5px solid #1a3a8f;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .analysis-card {
+            background: white;
+            border: 1px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .analysis-card h4 {
+            color: #1a3a8f;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        /* Conclusion */
+        .conclusion-section {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 0 0 10px 10px;
+        }
+        
+        .conclusion-title { font-size: 28px; margin-bottom: 25px; text-align: center; }
+        
+        .action-items {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .action-items li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .action-items li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4a90e2;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section { padding: 25px; }
+            .report-title { font-size: 26px; }
+            .section-title { font-size: 24px; }
+            .flow-chart { flex-direction: column; }
+            .flow-step:not(:last-child)::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -25px;
+                transform: translateX(50%);
+            }
+            .stats-container { grid-template-columns: 1fr; }
+            .data-table { font-size: 12px; }
+            .data-table th, .data-table td { padding: 8px; }
+        }
+        
+        /* Quote styles */
+        .quote-box {
+            background: #fff8e6;
+            border-left: 5px solid #ffb347;
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .problem-tag {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .solution-tag {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .email-example {
+            background: #f0f7ff;
+            border: 1px solid #cce0ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Status indicators */
+        .status-positive { color: #2e7d32; font-weight: 600; }
+        .status-negative { color: #c62828; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="report-container">
+        <!-- Header -->
+        <header class="report-header">
+            <div class="company-logo">SMART MINDS</div>
+            <h1 class="report-title">LEAD REACH EFFECTIVENESS ANALYSIS REPORT</h1>
+            <p class="report-subtitle">Delivery Management Platform - Analysis based on real data</p>
+            <div class="report-meta">
+                <span>Report Date: November 15, 2023</span>
+               
+            </div>
+        </header>
+
+        <!-- Part 1: Data Overview -->
+        <section class="section">
+            <h2 class="section-title">LEAD DATA OVERVIEW ANALYSIS</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. REAL LEAD DATA (15 Representative Leads)</h3>
+                
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Company</th>
+                                <th>Order Volume</th>
+                                <th>In-house Team</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Sombat Saelee</strong></td>
+                                <td>Manager</td>
+                                <td>TCE</td>
+                                <td>5,000-10,000 orders/month</td>
+                                <td><span class="status-positive">Yes (20+ drivers)</span></td>
+                                <td><span class="problem-tag">No Answer</span></td>
+                                <td>Scheduled 2 PM, then went to class</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thiraphat Kaeokhiao</strong></td>
+                                <td>CEO & Founder</td>
+                                <td>Mkrice</td>
+                                <td>1,000-5,000 orders/month</td>
+                                <td><span class="status-negative">No (5-10 hired drivers)</span></td>
+                                <td><span class="problem-tag">Requested Email</span></td>
+                                <td>"Send details via email"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Piya Chan</strong></td>
+                                <td>Owner</td>
+                                <td>Pfar</td>
+                                <td>1,000-5,000 orders/month</td>
+                                <td><span class="status-positive">Yes (20+ drivers)</span></td>
+                                <td><span class="problem-tag">Requested LINE</span></td>
+                                <td>Didn't read LINE messages</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nuttawut Rohitasathira</strong></td>
+                                <td>Operation Manager</td>
+                                <td>Intermedical</td>
+                                <td>&lt;1,000 orders/month</td>
+                                <td><span class="status-positive">Yes (&lt;5 drivers)</span></td>
+                                <td><span class="problem-tag">No Answer</span></td>
+                                <td>Scheduled evening/callback</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wilaiwan Thongwinisin</strong></td>
+                                <td>Director of Logistic</td>
+                                <td>Synnex Thailand</td>
+                                <td>5,000-10,000 orders/month</td>
+                                <td><span class="status-negative">No (&lt;5 drivers)</span></td>
+                                <td><span class="problem-tag">No Answer</span></td>
+                                <td>In meeting/driving</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pratompong Wirabut</strong></td>
+                                <td>Marketing Manager</td>
+                                <td>Central kitchen</td>
+                                <td>5,000-10,000 orders/month</td>
+                                <td><span class="status-positive">Yes (5-10 drivers)</span></td>
+                                <td><span class="problem-tag">No Answer</span></td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sriharaj Gold</strong></td>
+                                <td>WBD</td>
+                                <td>WasteBuy Delivery</td>
+                                <td>>10,000 orders/month</td>
+                                <td><span class="status-positive">Yes</span></td>
+                                <td><span class="problem-tag">Call Back</span></td>
+                                <td>LINE: wastebuy8855</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">73%</div>
+                        <div class="stat-label">Leads with in-house delivery team</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">67%</div>
+                        <div class="stat-label">Volume 1,000-10,000+ orders/month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">47%</div>
+                        <div class="stat-label">Manager level and above</div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>KEY INSIGHTS FROM DATA:</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>High-quality leads:</strong> Real businesses, significant scale, established operations</li>
+                        <li><strong>Clear pattern:</strong> No direct rejections, only delays and silence</li>
+                        <li><strong>Majority request email/LINE:</strong> But then don't read/respond</li>
+                        <li><strong>Common characteristics:</strong> Busy with meetings, classes, driving, don't answer unknown numbers</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. NON-RESPONSE BEHAVIOR PATTERN</h3>
+                
+                <div class="visual-container">
+                    <h4>CURRENT LEAD JOURNEY - BOTTLENECKS:</h4>
+                    <div class="flow-chart">
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">1</div>
+                            <div><strong>Cold Call</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">70% don't answer</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">2</div>
+                            <div><strong>Email Follow-up</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">65% don't open email</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">3</div>
+                            <div><strong>LINE/Message</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">Don't read/no reply</div>
+                        </div>
+                        <div class="flow-step">
+                            <div style="background: #ff6b6b; color: white; width: 40px; height: 40px; line-height: 40px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold;">4</div>
+                            <div><strong>Silence</strong></div>
+                            <div style="font-size: 14px; color: #666; margin-top: 5px;">Lead disappears</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quote-box">
+                    <p>"Leads don't say 'not interested', don't reject directly. They only delay or go silent. This shows the problem is NOT 'NO NEED', but 'NOT ENOUGH REASON TO PRIORITIZE RESPONSE'."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Root Cause Analysis -->
+        <section class="section">
+            <h2 class="section-title">II. ROOT CAUSE ANALYSIS</h2>
+            
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h4>📧 PROBLEM WITH CURRENT EMAIL TEMPLATE</h4>
+                    <p><strong>Email sent to Piya Chan (Owner):</strong></p>
+                    <div class="email-example">
+Hi Piya Chan,
+
+I'm Max from Smart Minds - providing delivery team management solutions.
+
+I see you're interested in delivery management solutions via Facebook.
+
+Smart Minds has Dash platform - multi-point delivery management with features:
+• Automatic order grouping
+• Automatic route planning and order distribution
+• Centralized control and coordination
+• Real-time tracking
+
+I've sent an introduction email. If you have questions, I'm ready to assist.
+
+Please share your LINE ID for faster support.
+
+Thank you.
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <span class="problem-tag">Vendor logic</span>
+                        <span class="problem-tag">Feature-focused</span>
+                        <span class="problem-tag">No trust building</span>
+                        <span class="problem-tag">Not personalized</span>
+                    </div>
+                </div>
+                
+                <div class="analysis-card">
+                    <h4>📞 PROBLEM WITH CURRENT CALL SCRIPT</h4>
+                    <p><strong>Call script for Sombat (Manager - 5,000-10,000 orders/month):</strong></p>
+                    <div style="background: #f0f7ff; padding: 15px; border-radius: 8px; margin-top: 10px; font-size: 14px;">
+                        <p><strong>Step 2:</strong> "I see TCE has over 20 drivers, 5,000-10,000 orders/month. How are you currently managing deliveries - Excel, LINE, or specific system?"</p>
+                        <p><strong>Step 3:</strong> "With that volume, clients often face issues: inefficient zone assignment, no real-time driver visibility, inability to measure performance..."</p>
+                        <p><strong>Problem:</strong> Assumes lead is ready to listen to consultation, while 70% don't answer.</p>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <span class="problem-tag">Wrong assumption</span>
+                        <span class="problem-tag">Too long (5-10 min)</span>
+                        <span class="problem-tag">Operational pain points</span>
+                        <span class="problem-tag">Not suitable for C-level</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">C. TRUST GAP ANALYSIS</h3>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <div style="display: inline-block; width: 100%; max-width: 800px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background: #ffebee; padding: 25px; border-radius: 10px; height: 280px;">
+                                    <h4 style="color: #c62828; margin-bottom: 15px;">HOW LEADS CURRENTLY PERCEIVE</h4>
+                                    <p style="font-size: 18px; font-weight: 600; color: #333;">"Just another software vendor"</p>
+                                    <ul style="margin-top: 15px; text-align: left; padding-left: 20px;">
+                                        <li>Sales call from unknown number</li>
+                                        <li>Feature-focused email</li>
+                                        <li>No credibility evidence</li>
+                                        <li>Not a priority</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div style="font-size: 32px; color: #4a90e2; font-weight: bold; padding: 0 20px;">VS</div>
+                            
+                            <div style="flex: 1; min-width: 250px;">
+                                <div style="background: #e8f5e9; padding: 25px; border-radius: 10px; height: 280px;">
+                                    <h4 style="color: #2e7d32; margin-bottom: 15px;">HOW LEADS NEED TO SEE</h4>
+                                    <p style="font-size: 18px; font-weight: 600; color: #333;">"Technology partner who understands operations & scale"</p>
+                                    <ul style="margin-top: 15px; text-align: left; padding-left: 20px;">
+                                        <li>Understands their industry</li>
+                                        <li>Worked with similar businesses</li>
+                                        <li>Solves strategic problems</li>
+                                        <li>Worth their time</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>CRITICAL INSIGHT:</h4>
+                    <p>For CEO/Founder/Director (47% of leads): They don't have time for "sales pitch" about features. They need to know:</p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li><strong>Who has Smart Minds implemented for?</strong> (Same-industry case study)</li>
+                        <li><strong>What can you help at strategic level?</strong> (Scale, risk, cost structure)</li>
+                        <li><strong>Do you understand their business?</strong> (Specific context)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Strategic Solution Proposal -->
+        <section class="section">
+            <h2 class="section-title">III. STRATEGIC SOLUTION PROPOSAL</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. NEW REACH JOURNEY - 3 STEPS</h3>
+                
+                <div class="flow-chart">
+                    <div class="flow-step">
+                        <div style="background: #4a90e2; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">1</div>
+                        <div><strong>TRUST TOUCH</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">New email + Value content</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">30-sec read</span>
+                            <span class="solution-tag">Builds credibility</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div style="background: #2c5aa0; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">2</div>
+                        <div><strong>CONTEXT CALL</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">3-5 minutes - No demo</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">Confirms need</span>
+                            <span class="solution-tag">Not selling</span>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div style="background: #1a3a8f; color: white; width: 50px; height: 50px; line-height: 50px; border-radius: 50%; margin: 0 auto 10px; font-weight: bold; font-size: 20px;">3</div>
+                        <div><strong>STRATEGY SESSION</strong></div>
+                        <div style="font-size: 14px; color: #666; margin-top: 5px;">When trust established</div>
+                        <div style="margin-top: 10px;">
+                            <span class="solution-tag">Demo/Strategy</span>
+                            <span class="solution-tag">Solution deep dive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. NEW EMAIL TEMPLATE - BY POSITION LEVEL</h3>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>📧 FOR CEO/FOUNDER (Thiraphat - Mkrice)</h4>
+                        <div class="email-example">
+Subject: [Mkrice] - Delivery team management solution when scaling to 5,000 orders/month
+
+Hi Thiraphat,
+
+I'm [Name] from Smart Minds - delivery management platform for businesses with in-house delivery teams.
+
+I see Mkrice is managing 5-10 drivers for 1,000-5,000 orders/month.
+
+When scaling to 5,000+ orders, many CEOs in F&B share these challenges with us:
+• Controlling delivery costs during expansion
+• Managing risks of lost/delayed shipments
+• Lack of data for expansion decisions
+
+Smart Minds is currently supporting businesses like [Name 1-2 F&B clients] to solve these issues.
+
+If this is a concern for you, I can send a brief case study about a similar F&B business?
+
+Either way, best wishes for Mkrice's growth.
+
+[Name]
+Smart Minds
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>📧 FOR MANAGER/DIRECTOR (Wilaiwan - Synnex)</h4>
+                        <div class="email-example">
+Subject: Managing 5,000-10,000 orders/month at Synnex Thailand
+
+Hi Wilaiwan,
+
+I'm [Name] from Smart Minds - Delivery Management Platform.
+
+I see Synnex is managing logistics for 5,000-10,000 orders/month.
+
+At this scale, Logistics Directors typically care about:
+• Optimizing outsourced fleet performance
+• Reducing order processing time from 2h → 30 min
+• Having real-time reports for partner negotiations
+
+We recently helped a similar distribution company reduce logistics costs by 25%.
+
+If you're interested, I can share a 2-page case study?
+
+Have a productive day.
+
+[Name]
+Smart Minds
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">C. NEW CALL SCRIPT - 3 MINUTE CONTEXT CALL</h3>
+                
+                <div class="visual-container">
+                    <h4>CALL SCRIPT FOR CEO/OWNER (3 MINUTES):</h4>
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>Objective:</strong> Confirm if this is a problem they care about - NOT SELLING</p>
+                        
+                        <div style="margin-top: 15px; padding: 15px; background: white; border-radius: 5px;">
+                            <p><strong>[0-30s] Brief introduction:</strong><br>
+                            "Hi, I'm [Name] from Smart Minds - delivery management platform for businesses with in-house teams like [Company]. Do you have 1 minute?"</p>
+                            
+                            <p><strong>[30s-2m] Specific context:</strong><br>
+                            "I'm reaching out because we just helped [Same-industry company] solve [Specific problem: cost control when scaling, reducing losses...]. I see [Lead company] is at [X] orders/month scale."</p>
+                            
+                            <p><strong>[2m-3m] Open question:</strong><br>
+                            "As order volume increases, do you face any challenges regarding [Strategic issue]?"</p>
+                            
+                            <p><strong>[3m] Light close:</strong><br>
+                            "If this is worth discussing, could we schedule 15 minutes with our solution specialist?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4: Implementation Plan -->
+        <section class="section">
+            <h2 class="section-title">IV. IMPLEMENTATION PLAN & EXPECTATIONS</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">A. IMPLEMENTATION ROADMAP</h3>
+                
+                <div class="analysis-grid">
+                    <div class="analysis-card">
+                        <h4>📅 WEEK 1: PREPARATION</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Develop 3-5 case studies by industry (F&B, Logistics, Retail)</li>
+                            <li>Collect testimonials from current clients</li>
+                            <li>Train sales team: differentiate approach by position</li>
+                            <li>Prepare new email templates</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>🧪 WEEKS 2-3: A/B TESTING</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Group A:</strong> Old process approach (20 leads)</li>
+                            <li><strong>Group B:</strong> New process approach (20 leads)</li>
+                            <li>Track metrics: email open rate, call answer rate, meeting bookings</li>
+                            <li>Collect feedback and adjust</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="analysis-card">
+                        <h4>🚀 WEEK 4+: SCALE-UP</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Analyze A/B test results</li>
+                            <li>Optimize templates & scripts</li>
+                            <li>Roll out to entire sales team</li>
+                            <li>Advanced training</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">B. EXPECTED IMPROVEMENT METRICS</h3>
+                
+                <div class="stats-container">
+                    <div class="stat-card" style="background: #e8f5e9;">
+                        <div class="stat-number" style="color: #2e7d32;">60%+</div>
+                        <div class="stat-label">Email open rate<br>(Current: 35%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #e3f2fd;">
+                        <div class="stat-number" style="color: #1565c0;">50%+</div>
+                        <div class="stat-label">Call answer rate<br>(Current: 30%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #fff8e1;">
+                        <div class="stat-number" style="color: #f57c00;">15%+</div>
+                        <div class="stat-label">Meeting conversion<br>(Current: 5%)</div>
+                    </div>
+                    <div class="stat-card" style="background: #f3e5f5;">
+                        <div class="stat-number" style="color: #7b1fa2;">3-5 days</div>
+                        <div class="stat-label">Lead → meeting time<br>(Current: 7-10 days)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="conclusion-section">
+            <h2 class="conclusion-title">CONCLUSION</h2>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 8px; margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 15px; text-align: center;">KEY FINDINGS SUMMARY</h3>
+                    
+                    <div class="action-items">
+                        <li><strong>High-quality leads</strong> but reach process not suitable for C-level profiles</li>
+                        <li><strong>Email & Call used incorrectly:</strong> Email should build trust first, not list features</li>
+                        <li><strong>Smart Minds needs to appear with higher positioning</strong> in leads' eyes from first touch</li>
+                        <li><strong>Must differentiate approach by position:</strong> CEOs need strategic messaging, Ops need operational solutions</li>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 25px; background: rgba(255, 255, 255, 0.15); border-radius: 8px;">
+                    <p style="font-size: 20px; font-style: italic; font-weight: 600; margin-bottom: 20px;">
+                        "Leads are silent not because they don't need Smart Minds, but because Smart Minds hasn't appeared before them in the role they expect."
+                    </p>
+                    
+                    <p style="font-size: 18px; margin-top: 20px;">
+                        When we adjust: <strong>Email correctly builds trust</strong>, 
+                        <strong>Call happens at the right time</strong>, and <strong>Message matches decision level</strong> 
+                        → <strong style="color: #4a90e2;">CEOs will actively make time.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 25px; color: #666; font-size: 14px; border-top: 1px solid #eaeaea;">
+            <p>Analysis based on real lead data from 15 representative cases.</p>
+            <p style="margin-top: 10px; font-size: 13px;">© 2023 Smart Minds. Internal document - Proprietary analysis.</p>
+        </footer>
+    </div>
+</body>
+</html>
